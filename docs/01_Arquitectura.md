@@ -22,7 +22,7 @@
 
 ## Relación con otros microservicios
 
-Llama de forma síncrona (protegida con **Circuit Breaker**) a `ms-catalogo` para validar metadata/derechos, y consulta el estado de suscripción vía **Cache-Aside** (ElastiCache primero; `ms-suscripciones` solo en cache-miss). Publica eventos de progreso de forma **asíncrona** (SQS + EventBridge fan-out) que consumen `ms-recomendaciones`, `ms-notificaciones` y `ms-analitica`, sin bloquear al usuario. Ver `entrega/c4/C4-3-FlujoDinamico.png` para el detalle paso a paso de esta llamada.
+Llama de forma síncrona (protegida con **Circuit Breaker**) a `ms-catalogo` para validar metadata/derechos, y consulta el estado de suscripción vía **Cache-Aside** (ElastiCache primero; `ms-suscripciones` solo en cache-miss). Publica eventos de progreso de forma **asíncrona** (EventBridge fan-out) que consumen `ms-analitica` y `ms-recomendaciones`, sin bloquear al usuario.
 
 ## Patrones de diseño (en el contexto del diagrama EP01)
 

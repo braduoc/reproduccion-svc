@@ -1,33 +1,13 @@
-# Reproduccion — Resumen del microservicio
+# Reproducción — Resumen
 
 ## Propósito
 
-Autoriza el inicio de reproducción, genera la URL firmada de contenido y guarda el progreso ('continue watching') (RF-03/RF-04).
+Autorización de reproducción, URL firmada y progreso continue-watching (RF-03/RF-04).
 
-## Contexto
+## Stack
 
-- **Caso**: StreamVerse (Plataforma de streaming de video y música por suscripción)
-- **Microservicio**: reproduccion
-- **Base path**: `/api/reproducciones`
+Spring Boot 3.3, Java 21, JPA+H2 local, DynamoDB (prod), EventBridge publisher (pendiente).
 
-## Responsabilidad única (SRP)
+## Documentación
 
-Reproduccion es el servicio más crítico en rendimiento y disponibilidad: es el único que decide si un usuario puede reproducir un título ahora mismo, combinando el estado de suscripción (vía cache) y la metadata del catálogo. Aislarlo permite escalarlo de forma independiente durante estrenos, sin arrastrar al resto del sistema.
-
-## Stack tecnológico
-
-| Componente | Tecnología |
-|---|---|
-| Framework | Spring Boot 3.3 |
-| Lenguaje | Java 21 |
-| Build | Maven |
-| Persistencia (local/skeleton) | Spring Data JPA + H2 (in-memory) |
-| Persistencia (AWS, ver Infra-AWS.png) | DynamoDB (baja latencia, alta escala) — en este esqueleto se usa H2 por simplicidad local |
-| Validación | Bean Validation (`jakarta.validation`) |
-| API/Docs | springdoc-openapi — Swagger UI + OpenAPI yaml + ReDoc |
-| Calidad | JaCoCo (cobertura de pruebas) |
-| Contenedores | Docker + Docker Compose |
-
-## Entradas disponibles desde la web (`/`)
-
-La página raíz presenta el servicio y enlaza Swagger UI, OpenAPI yaml, ReDoc y la consola H2.
+[01](01_Arquitectura.md) · [02 API](02_API.md) · [03 Pruebas](03_Pruebas.md) · [04 Despliegue](04_Despliegue.md) · [05 Eventos](05_Contrato_Evento.md) · [06 Operación](06_Operacion.md)

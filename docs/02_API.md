@@ -28,10 +28,13 @@
 ## Ejemplos con curl
 
 ```bash
-curl api/reproducciones  # ejecutar junto al host, ver docs/04_Despliegue.md
-curl -X POST http://localhost:8080/api/reproducciones -H "Content-Type: application/json" -d '{}'
 curl http://localhost:8080/api/reproducciones
+curl -X POST http://localhost:8080/api/reproducciones \
+  -H "Content-Type: application/json" \
+  -d '{"usuarioId":1,"contenidoId":10,"progresoSegundos":30,"estado":"en_progreso"}'
 curl http://localhost:8080/api/reproducciones/1
-curl -X PUT http://localhost:8080/api/reproducciones/1 -H "Content-Type: application/json" -d '{}'
+curl -X PUT http://localhost:8080/api/reproducciones/1 \
+  -H "Content-Type: application/json" \
+  -d '{"usuarioId":1,"contenidoId":10,"progresoSegundos":120,"estado":"en_progreso"}'
 curl -X DELETE http://localhost:8080/api/reproducciones/1
 ```

@@ -1,0 +1,5 @@
+{
+  "Source": "streamverse.reproduccion",
+  "DetailType": "ProgresoReproduccion",
+  "Detail": "{\"usuarioId\":1,\"contenidoId\":10,\"genero\":\"Drama\",\"estado\":\"en_progreso\",\"progresoSegundos\":30}"
+}
